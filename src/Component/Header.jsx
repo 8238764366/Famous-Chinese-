@@ -1,179 +1,121 @@
-import React, { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 
-function Header() {
+const whatsappUrl = "https://wa.me/919173917861";
 
-  const [isOpen, setIsOpen] = useState(false);
+const navItems = [
+  { to: "/", label: "Home", icon: "bi-house-door" },
+  { to: "/about", label: "About", icon: "bi-info-circle" },
+  { to: "/menu", label: "Menu", icon: "bi-card-list" },
+  { to: "/contact", label: "Contact", icon: "bi-envelope" },
+];
+
+export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
 
   function closeMenu() {
-    setIsOpen(false);
+    setMenuOpen(false);
   }
 
   return (
-
-    <header className="custom-header sticky-top">
-
-      {/* Top Contact Bar */}
-
-      <div className="top-bar">
-
-        <div className="container d-flex justify-content-between align-items-center">
-
-          <a href="tel:+919173917861">
-            <i className="bi bi-telephone-fill me-2"></i>
+    <header className="sticky-top text-white">
+      <div className="bg-dark border-bottom border-secondary">
+        <div className="container d-flex align-items-center justify-content-between gap-3 py-2">
+          <a
+            href="tel:+919173917861"
+            className="text-warning text-decoration-none"
+          >
+            <i className="bi bi-telephone-fill me-2" aria-hidden="true" />
             +91 9173917861
           </a>
 
-          <span className="d-none d-md-block">
+          <small className="d-none d-md-block">
             Fresh Food • Authentic Taste
-          </span>
+          </small>
 
           <a
-            href="https://wa.me/919173917861"
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            className="text-warning text-decoration-none"
           >
-            <i className="bi bi-whatsapp me-2"></i>
+            <i className="bi bi-whatsapp me-2" aria-hidden="true" />
             WhatsApp
           </a>
-
         </div>
-
       </div>
 
-
-      {/* Main Navbar */}
-
-      <nav className="navbar navbar-expand-lg navbar-dark custom-navbar">
-
-        <div className="container">
-
+      <nav
+        className="navbar navbar-expand-lg navbar-dark border-bottom border-danger"
+        style={{ backgroundColor: "#121212" }}
+        aria-label="Main navigation"
+      >
+        <div className="container py-2">
           <Link
             to="/"
-            className="navbar-brand d-flex align-items-center"
             onClick={closeMenu}
+            className="navbar-brand d-flex align-items-center gap-2 text-warning fw-bold"
+            style={{ whiteSpace: "normal" }}
           >
-
             <img
-              src="/Famous-Chinese-Corner.ico"
-              alt="Restaurant Logo"
-              className="header-logo me-3"
+              src={`${process.env.PUBLIC_URL}/Icon.png`}
+              alt=""
+              width={44}
+              height={44}
+              className="rounded-circle"
+              style={{ objectFit: "contain" }}
             />
-
-            <div>
-
-              <div className="brand-name">
-                Famous Chinese Corner 🍜
-              </div>
-
-              <div className="brand-tagline">
-                Delicious Chinese Food
-              </div>
-
-            </div>
-
+            Famous Chinese Corner 🍜
           </Link>
 
-
-          {/* Mobile Menu Button */}
-
           <button
-            className="navbar-toggler"
             type="button"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle navigation"
-            aria-expanded={isOpen}
-            aria-controls="navbarMenu"
+            className="navbar-toggler"
+            aria-controls="restaurant-navbar"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            onClick={() => setMenuOpen((open) => !open)}
           >
-            <span className="navbar-toggler-icon"></span>
+            <span className="navbar-toggler-icon" />
           </button>
 
-
           <div
-            id="navbarMenu"
-            className={`collapse navbar-collapse ${isOpen ? "show" : ""}`}
+            id="restaurant-navbar"
+            className={`collapse navbar-collapse${menuOpen ? " show" : ""}`}
           >
-
             <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+              {navItems.map(({ to, label, icon }) => (
+                <li className="nav-item" key={to}>
+                  <NavLink
+                    to={to}
+                    end={to === "/"}
+                    onClick={closeMenu}
+                    className={({ isActive }) =>
+                      `nav-link ${isActive ? "active text-warning" : "text-white"}`
+                    }
+                  >
+                    <i className={`bi ${icon} me-2`} aria-hidden="true" />
+                    {label}
+                  </NavLink>
+                </li>
+              ))}
 
-              <li className="nav-item">
-
-                <NavLink
-                  to="/"
-                  className="nav-link"
-                  onClick={closeMenu}
-                  end
-                >
-                  <i className="bi bi-house-door me-1"></i>
-                  Home
-                </NavLink>
-
-              </li>
-
-              <li className="nav-item">
-
-                <NavLink
-                  to="/about"
-                  className="nav-link"
-                  onClick={closeMenu}
-                >
-                  <i className="bi bi-info-circle me-1"></i>
-                  About
-                </NavLink>
-
-              </li>
-
-              <li className="nav-item">
-
-                <Link
-                  to="/#menu"
-                  className="nav-link"
-                  onClick={closeMenu}
-                >
-                  <i className="bi bi-card-list me-1"></i>
-                  Menu
-                </Link>
-
-              </li>
-
-              <li className="nav-item">
-
-                <NavLink
-                  to="/contact"
-                  className="nav-link"
-                  onClick={closeMenu}
-                >
-                  <i className="bi bi-envelope me-1"></i>
-                  Contact
-                </NavLink>
-
-              </li>
-
-              <li className="nav-item">
-
+              <li className="nav-item mt-2 mt-lg-0">
                 <a
-                  href="https://wa.me/919173917861?text=Hello%20I%20want%20to%20order%20food"
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn header-order-btn"
+                  className="btn btn-danger fw-semibold"
+                  onClick={closeMenu}
                 >
-                  <i className="bi bi-bag-check-fill me-2"></i>
+                  <i className="bi bi-bag-check me-2" aria-hidden="true" />
                   Order Now
                 </a>
-
               </li>
-
             </ul>
-
           </div>
-
         </div>
-
       </nav>
-
     </header>
-
   );
 }
-
-export default Header;

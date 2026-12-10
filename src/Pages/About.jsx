@@ -49,7 +49,7 @@ function About() {
               <div className="about-image-box">
 
                 <img
-                  src="/shop.jpeg"
+                  src="/Shopp.jpeg"
                   alt="Famous Chinese Corner"
                   className="about-image"
                 />

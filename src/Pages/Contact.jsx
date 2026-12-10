@@ -181,8 +181,14 @@ function Contact() {
 
                   <p>
                     <i className="bi bi-check-circle-fill"></i>
+                    Afghani Rice
+                  </p
+                  >
+                  <p>
+                    <i className="bi bi-check-circle-fill"></i>
                     White Mari Tikka
                   </p>
+
 
                 </div>
 

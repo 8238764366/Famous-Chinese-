@@ -1,0 +1,214 @@
+.fcc-menu {
+  padding: 56px clamp(16px, 5vw, 72px);
+  background: #fcf6ed;
+  scroll-margin-top: 145px;
+}
+
+.fcc-menu h2 {
+  margin: 0 0 28px;
+  text-align: center;
+  color: #151515;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+}
+
+/* 4 Cards Per Row */
+
+.fcc-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+/* Menu Card */
+
+.fcc-menu-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Menu Image */
+
+.fcc-menu-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  background: #f4e2cd;
+  color: #4b3524;
+  font-weight: 700;
+}
+
+.fcc-menu-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Price */
+
+.fcc-menu-price {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #ffbf00;
+  color: #171717;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* Card Content */
+
+.fcc-menu-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+.fcc-menu-body h3,
+.fcc-menu-body p {
+  margin: 0;
+}
+
+.fcc-menu-body h3 {
+  color: #151515;
+  font-size: 22px;
+  font-weight: 750;
+}
+
+.fcc-menu-body p {
+  color: #555;
+  margin-bottom: auto;
+}
+
+/* Quantity Button */
+
+.fcc-menu-quantity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #f5f5f5;
+  font-weight: 700;
+}
+
+.fcc-menu-quantity button {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 8px;
+  background: #d92328;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.fcc-menu-quantity button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Total Price */
+
+.fcc-menu-total {
+  color: #c51c21;
+  text-align: center;
+}
+
+/* WhatsApp Order Button */
+
+.fcc-menu-order {
+  display: block;
+  padding: 12px;
+  border-radius: 10px;
+  background: #14804a;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.fcc-menu-order:hover {
+  background: #0f663b;
+  color: #fff;
+}
+
+/* Tablet Responsive */
+
+@media (max-width: 992px) {
+  .fcc-menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 576px) {
+  .fcc-menu {
+    padding: 30px 12px;
+  }
+
+  .fcc-menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .fcc-menu-card {
+    border-radius: 12px;
+  }
+
+  .fcc-menu-body {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .fcc-menu-body h3 {
+    font-size: 16px;
+  }
+
+  .fcc-menu-body p {
+    font-size: 12px;
+  }
+
+  .fcc-menu-price {
+    top: 8px;
+    right: 8px;
+    font-size: 15px;
+    padding: 6px 10px;
+  }
+
+  .fcc-menu-quantity {
+    gap: 10px;
+    padding: 6px;
+  }
+
+  .fcc-menu-quantity button {
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+  }
+
+  .fcc-menu-total {
+    font-size: 13px;
+  }
+
+  .fcc-menu-order {
+    padding: 10px 5px;
+    font-size: 12px;
+  }
+}
